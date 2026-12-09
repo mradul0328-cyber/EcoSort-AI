@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123c2d" />
+  <meta name="description" content="EcoSort AI helps you identify, segregate and dispose of waste responsibly." />
+  <title>EcoSort AI — Waste, Sorted.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" data-page="home" aria-label="EcoSort AI home">
+        <span class="brand-mark">♻</span>
+        <span><b>EcoSort</b><small>SMART WASTE GUIDE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="classifier"><span>✳</span> Smart classifier <i class="nav-tag">NEW</i></button>
+        <button class="nav-link" data-page="categories"><span>▦</span> Waste categories</button>
+        <button class="nav-link" data-page="dashboard"><span>▥</span> My impact</button>
+        <button class="nav-link" data-page="quiz"><span>✎</span> Eco challenge</button>
+        <button class="nav-link" data-page="guide"><span>☷</span> Disposal guide</button>
+        <button class="nav-link" data-page="reuse"><span>🌿</span> Reuse & compost</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-card">
+          <div class="side-card-icon">🌱</div>
+          <b>Small actions matter.</b>
+          <p>Segregate today for a cleaner tomorrow.</p>
+          <div class="mini-progress"><span id="sideProgress"></span></div>
+          <small id="sideProgressText">0 / 100 eco points</small>
+        </div>
+        <button class="nav-link" data-page="about"><span>ⓘ</span> About this project</button>
+      </div>
+      <div class="sidebar-footer">Made for a greener India <span>•</span> v1.0</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>EcoSort AI</span><b>/</b><strong id="pageTitle">Overview</strong></div>
+        <div class="top-actions">
+          <button class="language-toggle" id="languageToggle" type="button">हिन्दी</button>
+          <span class="today-pill"><span class="status-dot"></span> Your eco workspace</span>
+          <button class="avatar" id="profileButton" title="Your eco profile">E</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+          <div class="welcome-row">
+            <div><p class="eyebrow">MONDAY MINDSET, EVERY DAY</p><h1>Waste less.<br><em>Live greener.</em></h1>
+              <p class="lead">A smarter way to understand waste, sort it correctly and make every small action count.</p>
+              <div class="hero-actions"><button class="btn btn-primary" data-go="classifier">Identify my waste <span>→</span></button><button class="btn btn-quiet" data-go="guide">Explore the guide</button></div>
+            </div>
+            <div class="hero-art" aria-label="Illustration of a green planet and recycling">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="planet">🌍</div><div class="art-leaf leaf-a">✦</div><div class="art-leaf leaf-b">✿</div>
+              <div class="art-note note-one"><span>♻</span><b>Sort smart</b><small>One item at a time</small></div>
+              <div class="art-note note-two"><span>🌿</span><b>Grow impact</b><small>Everyday choices</small></div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon green">♻</div><div><small>Items explored</small><strong id="homeItems">0</strong><span class="stat-foot">Your learning activity</span></div></article>
+            <article class="stat-card"><div class="stat-icon yellow">★</div><div><small>Eco points earned</small><strong id="homePoints">0</strong><span class="stat-foot">Keep your streak going</span></div></article>
+            <article class="stat-card"><div class="stat-icon blue">✓</div><div><small>Quiz best score</small><strong id="homeQuiz">—</strong><span class="stat-foot">Knowledge in action</span></div></article>
+            <article class="stat-card"><div class="stat-icon purple">⌁</div><div><small>Categories learned</small><strong id="homeCategories">0/4</strong><span class="stat-foot">Build your eco knowledge</span></div></article>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">YOUR STARTING POINT</p><h2>Explore EcoSort</h2></div><button class="text-button" data-go="categories">View all categories ↗</button></div>
+          <div class="category-grid compact-cats">
+            <button class="category-card wet" data-category="wet"><span class="cat-emoji">🍃</span><span class="cat-title">Wet / biodegradable</span><small>Food scraps, garden waste</small><b>Explore →</b></button>
+            <button class="category-card dry" data-category="dry"><span class="cat-emoji">📦</span><span class="cat-title">Dry / recyclable</span><small>Paper, clean plastic, metal</small><b>Explore →</b></button>
+            <button class="category-card hazard" data-category="hazardous"><span class="cat-emoji">⚠️</span><span class="cat-title">Domestic hazardous</span><small>Batteries, chemicals, bulbs</small><b>Explore →</b></button>
+            <button class="category-card ewaste" data-category="ewaste"><span class="cat-emoji">🔌</span><span class="cat-title">E-waste</span><small>Electronics and accessories</small><b>Explore →</b></button>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel quick-panel"><div class="panel-head"><div><p class="eyebrow">QUICK ACTION</p><h3>Not sure where it goes?</h3></div><span class="panel-icon">✳</span></div><p>Search an everyday item and get its suggested category with practical disposal guidance.</p><button class="btn btn-dark" data-go="classifier">Open smart classifier →</button></article>
+            <article class="panel tip-panel"><div class="panel-head"><div><p class="eyebrow">TODAY'S ECO TIP</p><h3>Keep it clean & dry</h3></div><span class="panel-icon">💡</span></div><p>Empty and rinse recyclable containers when practical, then let them dry before placing them with dry recyclables.</p><span class="tip-source">A little preparation can improve recycling quality.</span></article>
+          </div>
+        </section>
+
+        <!-- CLASSIFIER -->
+        <section class="page" id="page-classifier">
+          <div class="page-intro"><p class="eyebrow">SMART WASTE IDENTIFICATION</p><h1>Where does your waste <em>belong?</em></h1><p class="lead">Search an item or add a photo, then follow the guided identification steps.</p></div>
+          <div class="classifier-layout">
+            <div class="panel classifier-panel">
+              <div class="mode-tabs"><button class="mode-tab active" data-mode="search">⌕ Search an item</button><button class="mode-tab" data-mode="photo">▧ Use a photo</button></div>
+              <div id="searchMode">
+                <label class="field-label" for="wasteInput">What are you throwing away?</label>
+                <div class="search-box"><span>⌕</span><input id="wasteInput" type="search" placeholder="Try: banana peel, newspaper, battery..." autocomplete="off"><button id="classifyButton" class="btn btn-primary">Identify</button></div>
+                <div class="autocomplete-list hidden" id="autocompleteList"></div><div class="search-history" id="searchHistory"></div><div class="suggestions"><span>TRY:</span><button data-item="banana peel">Banana peel</button><button data-item="plastic bottle">Plastic bottle</button><button data-item="battery">Battery</button><button data-item="newspaper">Newspaper</button></div>
+                <div class="result-area" id="classifierResult"><div class="empty-state"><span>✳</span><b>Your result will appear here</b><small>Search an item to see its category and disposal advice.</small></div></div>
+              </div>
+              <div id="photoMode" class="hidden">
+                <label class="field-label">Upload a clear photo of one waste item</label>
+                <label class="upload-zone" for="wasteImage"><span class="upload-icon">⇧</span><b>Choose an image</b><small>JPG, PNG or WEBP • Max 5 MB</small><input type="file" id="wasteImage" accept="image/png,image/jpeg,image/webp" capture="environment"></label>
+                <div class="image-preview-wrap hidden" id="imagePreviewWrap"><img id="imagePreview" alt="Selected waste item preview"><button class="text-button" id="removeImage">Remove image</button></div>
+                <div class="notice"><b>Guided camera scanner</b><p>Choose or capture a photo, then confirm the item name. This offline prototype does not run a trained vision model; it will never pretend a photo was automatically recognised.</p></div>
+                <label class="field-label" for="photoDescription">What is the item? (helps identify it accurately)</label>
+                <div class="search-box"><input id="photoDescription" type="text" placeholder="Describe the item, e.g. used AA battery"><button class="btn btn-primary" id="photoClassify">Identify with guidance</button></div>
+                <div class="result-area" id="photoResult"><div class="empty-state"><span>▧</span><b>Photo result will appear here</b><small>Add a photo and describe the item to continue.</small></div></div>
+              </div>
+            </div>
+            <aside class="panel color-key"><p class="eyebrow">THE FOUR STREAMS</p><h3>Know your colours</h3>
+              <div class="key-row"><span class="bin-dot green-bin"></span><div><b>Green</b><small>Wet / biodegradable waste</small></div></div>
+              <div class="key-row"><span class="bin-dot blue-bin"></span><div><b>Blue</b><small>Dry / recyclable waste</small></div></div>
+              <div class="key-row"><span class="bin-dot red-bin"></span><div><b>Red / marked container</b><small>Domestic hazardous waste</small></div></div>
+              <div class="key-row"><span class="bin-dot purple-bin"></span><div><b>Separate e-waste stream</b><small>Authorised collection / take-back</small></div></div>
+              <div class="notice small-notice">Local municipal collection colours and rules can vary. Follow your local body's instructions.</div>
+            </aside>
+          </div>
+          <div class="panel examples-panel"><div class="panel-head"><div><p class="eyebrow">POPULAR LOOKUPS</p><h3>Everyday items to try</h3></div></div><div class="item-chips" id="popularItems"></div></div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="page" id="page-categories">
+          <div class="page-intro"><p class="eyebrow">LEARN THE BASICS</p><h1>Four streams. One <em>cleaner future.</em></h1><p class="lead">Understand common waste groups and how to keep them separate.</p></div>
+          <div class="category-detail-grid">
+            <article class="detail-card wet-detail"><div class="detail-top"><span>🍃</span><label>01 / ORGANIC</label></div><h2>Wet & biodegradable</h2><p>Waste that can naturally break down, such as kitchen scraps and garden trimmings.</p><div class="examples"><b>COMMON EXAMPLES</b><span>Fruit & vegetable peels</span><span>Leftover food (where accepted)</span><span>Tea leaves and garden waste</span></div><div class="do-box"><b>✓ Do this</b><p>Keep it separate from dry recyclables. Use a covered container and follow local composting or collection rules.</p></div></article>
+            <article class="detail-card dry-detail"><div class="detail-top"><span>📦</span><label>02 / RECYCLABLE</label></div><h2>Dry & recyclable</h2><p>Clean, dry materials that may be recovered through suitable recycling systems.</p><div class="examples"><b>COMMON EXAMPLES</b><span>Paper and cardboard</span><span>Clean plastic containers</span><span>Glass bottles and metal cans</span></div><div class="do-box"><b>✓ Do this</b><p>Empty, clean when practical, dry and keep materials separate. Check local acceptance rules.</p></div></article>
+            <article class="detail-card hazard-detail"><div class="detail-top"><span>⚠️</span><label>03 / SPECIAL HANDLING</label></div><h2>Domestic hazardous</h2><p>Household waste that may need special care because it can be harmful or polluting.</p><div class="examples"><b>COMMON EXAMPLES</b><span>Household batteries</span><span>Paints, cleaners and chemicals</span><span>Some lamps and expired medicines</span></div><div class="do-box"><b>✓ Do this</b><p>Keep in original, labelled packaging when possible. Never mix chemicals. Use designated collection points.</p></div></article>
+            <article class="detail-card ewaste-detail"><div class="detail-top"><span>🔌</span><label>04 / ELECTRONICS</label></div><h2>E-waste</h2><p>Discarded electrical and electronic equipment and their components.</p><div class="examples"><b>COMMON EXAMPLES</b><span>Phones and chargers</span><span>Computers and cables</span><span>Small electronic appliances</span></div><div class="do-box"><b>✓ Do this</b><p>Use an authorised e-waste collection channel, producer take-back or registered recycler. Don't dismantle devices yourself.</p></div></article>
+          </div>
+          <div class="notice wide-notice"><b>Important:</b> These are learning categories, not a substitute for your municipal rules. Some items (such as batteries, bulbs, medicines and sanitary waste) may have specific local handling instructions.</div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="page" id="page-dashboard">
+          <div class="page-intro"><p class="eyebrow">YOUR PERSONAL PROGRESS</p><h1>Measure your <em>green impact.</em></h1><p class="lead">A snapshot of your activity on this device. These are learning metrics, not measured environmental savings.</p></div>
+          <div class="dashboard-top">
+            <div class="panel score-panel"><p class="eyebrow">YOUR ECO SCORE</p><div class="score-number"><strong id="dashPoints">0</strong><span>PTS</span></div><div class="score-track"><span id="scoreTrack"></span></div><div class="score-caption"><span id="rankName">Seedling</span><span id="nextRank">100 points to Sprout</span></div><button class="btn btn-reset" id="resetProgress" type="button">↻ Reset all points</button></div>
+            <div class="panel badge-panel"><p class="eyebrow">ACHIEVEMENTS</p><h3 id="badgeCount">0 unlocked</h3><div class="badge-row" id="badgeRow"></div></div>
+          </div>
+          <div class="chart-grid">
+            <article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Items explored by category</h3></div><span class="chart-label">All time</span></div><div class="chart-wrap"><canvas id="categoryChart" aria-label="Items explored by category chart"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">LEARNING PROGRESS</p><h3>Quiz performance</h3></div><span class="chart-label">Recent attempts</span></div><div class="chart-wrap"><canvas id="quizChart" aria-label="Quiz score chart"></canvas></div></article>
+          </div>
+          <div class="panel activity-panel"><div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Your eco journey</h3></div></div><div id="activityList" class="activity-list"><div class="empty-activity">Your activity will appear here as you explore EcoSort.</div></div></div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="page" id="page-quiz">
+          <div class="page-intro"><p class="eyebrow">LEARN • PLAY • EARN</p><h1>Take the <em>Eco challenge.</em></h1><p class="lead">Test your waste-segregation knowledge. Earn points and unlock achievements.</p></div>
+          <div class="quiz-layout">
+            <div class="panel quiz-panel">
+              <div class="quiz-meta"><span id="quizStep">QUESTION 1 OF 10</span><span>🏆 +10 points per correct answer</span></div>
+              <div class="quiz-settings"><label>Difficulty <select id="quizDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label>Questions <select id="quizCount"><option>5</option><option selected>10</option><option>15</option></select></label></div>
+              <div class="quiz-progress"><span id="quizProgress"></span></div>
+              <div id="quizContent"><div class="quiz-start"><div class="quiz-illustration">🌏</div><p class="eyebrow">READY TO LEARN?</p><h2>How eco-smart are you?</h2><p>Choose a difficulty and answer a fresh set of randomly selected questions from a 100+ question bank.</p><button class="btn btn-primary" id="startQuiz">Start the challenge →</button></div></div>
+            </div>
+            <aside class="panel quiz-side"><div class="quiz-trophy">🏅</div><p class="eyebrow">YOUR BEST RESULT</p><h2 id="quizBest">Not yet played</h2><p id="quizBestText">Complete a challenge to record your personal best on this device.</p><div class="quiz-side-rule"></div><b>How scoring works</b><p>Correct answer: 10 points. Complete the quiz for a bonus 10 points. Your best score is saved locally.</p></aside>
+          </div>
+        </section>
+
+        <!-- GUIDE -->
+        <section class="page" id="page-guide">
+          <div class="page-intro"><p class="eyebrow">DISPOSE RESPONSIBLY</p><h1>A practical <em>disposal guide.</em></h1><p class="lead">Simple habits that help keep waste streams cleaner and safer.</p></div>
+          <div class="guide-list">
+            <article class="guide-item"><span class="guide-number">01</span><div><h3>Separate at source</h3><p>Keep wet, dry and domestic hazardous waste separate at home. Keep e-waste aside for an appropriate collection channel.</p></div><span class="guide-symbol">⌂</span></article>
+            <article class="guide-item"><span class="guide-number">02</span><div><h3>Keep recyclables clean and dry</h3><p>Empty containers and remove leftover contents. Follow local rules for rinsing, drying and separating materials.</p></div><span class="guide-symbol">♧</span></article>
+            <article class="guide-item"><span class="guide-number">03</span><div><h3>Handle special waste carefully</h3><p>Do not mix batteries, chemicals, lamps or medicines with ordinary waste. Use designated take-back or collection systems.</p></div><span class="guide-symbol">⚠</span></article>
+            <article class="guide-item"><span class="guide-number">04</span><div><h3>Choose reuse before disposal</h3><p>Repair, refill, donate or repurpose suitable items before deciding to throw them away.</p></div><span class="guide-symbol">↻</span></article>
+            <article class="guide-item"><span class="guide-number">05</span><div><h3>Use authorised e-waste channels</h3><p>Return old electronics through producer take-back programmes, authorised collection centres or registered recyclers.</p></div><span class="guide-symbol">▣</span></article>
+          </div>
+          <div class="panel resources-panel"><p class="eyebrow">INDIA • FURTHER READING</p><h3>Check official guidance</h3><p>Rules and collection arrangements can change. Refer to official sources and your local urban local body for current instructions.</p><div class="resource-links"><a href="https://moef.gov.in/" target="_blank" rel="noopener">Ministry of Environment, Forest and Climate Change ↗</a><a href="https://cpcb.nic.in/" target="_blank" rel="noopener">Central Pollution Control Board ↗</a><a href="https://swachhbharatmission.ddws.gov.in/" target="_blank" rel="noopener">Swachh Bharat Mission (Grameen) ↗</a></div></div>
+        </section>
+
+        <!-- REUSE & COMPOST -->
+        <section class="page" id="page-reuse">
+          <div class="page-intro"><p class="eyebrow">MAKE MORE FROM LESS</p><h1>Reuse first. <em>Compost naturally.</em></h1><p class="lead">Simple ideas to extend an item's life and manage suitable organic waste.</p></div>
+          <div class="reuse-grid">
+            <article class="panel reuse-card"><div class="reuse-icon">🫙</div><h3>Glass jars</h3><p>Wash and reuse jars for storage, small planters or organising craft supplies. Remove labels if practical.</p><span class="reuse-tag">Reuse idea</span></article>
+            <article class="panel reuse-card"><div class="reuse-icon">📦</div><h3>Cardboard</h3><p>Reuse sturdy boxes for storage or packing. Keep clean cardboard dry for recycling when it is no longer useful.</p><span class="reuse-tag">Reuse idea</span></article>
+            <article class="panel reuse-card"><div class="reuse-icon">👕</div><h3>Old clothes</h3><p>Donate wearable clothes, repair small tears or repurpose clean fabric as cleaning cloths.</p><span class="reuse-tag">Repair & donate</span></article>
+            <article class="panel reuse-card"><div class="reuse-icon">🍌</div><h3>Fruit & vegetable scraps</h3><p>Many uncooked plant scraps can go into a suitable compost system. Avoid meat, dairy and oily food unless your system specifically supports them.</p><span class="reuse-tag">Compost guide</span></article>
+          </div>
+          <div class="panel compost-steps"><p class="eyebrow">BEGINNER COMPOSTING</p><h2>Four simple steps</h2><div class="compost-list"><div><b>01</b><span><strong>Choose a suitable bin</strong><small>Use a ventilated container designed for composting.</small></span></div><div><b>02</b><span><strong>Balance greens and browns</strong><small>Mix suitable fruit/vegetable scraps with dry leaves or shredded uncoated paper.</small></span></div><div><b>03</b><span><strong>Keep it airy, not soggy</strong><small>Turn or mix periodically and adjust dry material if it becomes too wet.</small></span></div><div><b>04</b><span><strong>Let it mature</strong><small>Use finished, earthy-smelling compost when the original materials are no longer recognisable.</small></span></div></div><div class="notice">Composting methods vary. Follow the instructions for your bin and local guidance; do not add unsuitable materials.</div></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page" id="page-about">
+          <div class="page-intro"><p class="eyebrow">ABOUT THE PROJECT</p><h1>Better habits start with <em>better knowledge.</em></h1><p class="lead">EcoSort AI is an educational prototype designed to make waste segregation easier to understand.</p></div>
+          <div class="about-grid"><article class="panel about-main"><span class="about-icon">♻</span><h2>Our mission</h2><p>Help people identify common household waste, learn practical disposal habits and understand why segregation at source matters.</p><h3>Project objectives</h3><ul><li>Make common waste categories easier to recognise.</li><li>Provide clear, item-specific disposal suggestions.</li><li>Encourage learning through quizzes and progress tracking.</li><li>Promote responsible disposal practices relevant to India.</li></ul></article><article class="panel about-side"><p class="eyebrow">PROJECT SNAPSHOT</p><div class="about-fact"><b>Platform</b><span>Responsive web application</span></div><div class="about-fact"><b>Frontend</b><span>HTML, CSS, JavaScript</span></div><div class="about-fact"><b>Storage</b><span>Browser localStorage</span></div><div class="about-fact"><b>Classification</b><span>Keyword-based educational rules</span></div><div class="about-fact"><b>Audience</b><span>Households & learners</span></div></article></div>
+          <div class="notice wide-notice"><b>Transparency note:</b> EcoSort AI is currently a frontend educational prototype. It does not connect to a municipal database, measure real-world waste diversion, or run a trained computer-vision model. Classification suggestions are indicative; local rules take priority.</div>
+        </section>
+
+        <footer class="main-footer"><span>© 2026 EcoSort AI</span><span>Designed for conscious everyday choices <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="reset-modal" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalMessage" aria-hidden="true">
+    <div class="reset-modal-card">
+      <div class="reset-modal-icon" aria-hidden="true">↻</div>
+      <h2 id="resetModalTitle">Reset all progress?</h2>
+      <p id="resetModalMessage">Are you sure you want to reset your entire EcoSort AI progress? All points, achievements, quiz records, activity history and saved progress will be permanently cleared. This action cannot be undone.</p>
+      <div class="reset-modal-actions">
+        <button class="btn reset-cancel" id="cancelResetEverything" type="button">Cancel</button>
+        <button class="btn reset-confirm" id="confirmResetEverything" type="button">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/upgrade.js"></script>
+</body>
+</html>
